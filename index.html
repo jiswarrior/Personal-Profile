@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>jiswarrior | 自由职业者</title>
+
+  <meta name="description" content="jiswarrior 的个人主页——自由职业者，专注于创意开发与数字化产品设计，探索技术与艺术的交汇点。" />
+
+  <meta property="og:title" content="jiswarrior | 自由职业者" />
+
+  <meta property="og:description" content="jiswarrior 的个人主页——自由职业者，专注于创意开发与数字化产品设计。" />
+
+  <meta property="og:url" content="https://jiswarrior.github.io/Personal-Profile/" />
+
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+
+      --bg: #050a0f;
+
+      --bg2: #0a1520;
+
+      --bg3: #0f1e2d;
+
+      --accent: #00e5ff;
+
+      --accent2: #7b2fff;
+
+      --accent3: #00ff9d;
+
+      --text: #c8d8e8;
+
+      --text-dim: #5a7a94;
+
+      --border: rgba(0,229,255,0.18);
+
+      --glow: 0 0 24px rgba(0,229,255,0.25);
+
+      --font-mono: 'Share Tech Mono', monospace;
+
+      --font-head: 'Rajdhani', sans-serif;
+
+      --font-body: 'Inter', sans-serif;
+
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+
+      background: var(--bg);
+
+      color: var(--text);
+
+      font-family: var(--font-body);
+
+      font-weight: 300;
+
+      line-height: 1.7;
+
+      min-height: 100vh;
+
+      overflow-x: hidden;
+
+    }
+
+    body::before {
+
+      content: '';
+
+      position: fixed;
+
+      inset: 0;
+
+      background-image:
+
+        linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+
+        linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+
+      background-size: 48px 48px;
+
+      pointer-events: none;
+
+      z-index: 0;
+
+    }
+
+    body::after {
+
+      content: '';
+
+      position: fixed;
+
+      top: -100%;
+
+      left: 0;
+
+      width: 100%;
+
+      height: 200%;
+
+      background: linear-gradient(
+
+        to bottom,
+
+        transparent 0%,
+
+        rgba(0,229,255,0.018) 50%,
+
+        transparent 100%
+
+      );
+
+      animation: scan 8s linear infinite;
+
+      pointer-events: none;
+
+      z-index: 0;
+
+    }
+
+    @keyframes scan {
+
+      0%   { transform: translateY(0); }
+
+      100% { transform: translateY(50%); }
+
+    }
+
+    nav {
+
+      position: fixed;
+
+      top: 0; left: 0; right: 0;
+
+      z-index: 100;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      padding: 1.1rem 2.5rem;
+
+      background: rgba(5,10,15,0.82);
+
+      backdrop-filter: blur(12px);
+
+      border-bottom: 1px solid var(--border);
+
+    }
+
+    .nav-logo {
+
+      font-family: var(--font-mono);
+
+      font-size: 1.15rem;
+
+      color: var(--accent);
+
+      letter-spacing: 0.06em;
+
+      text-decoration: none;
+
+    }
+
+    .nav-logo span { color: var(--text-dim); }
+
+    .nav-links {
+
+      display: flex;
+
+      gap: 2rem;
+
+      list-style: none;
+
+    }
+
+    .nav-links a {
+
+      font-family: var(--font-mono);
+
+      font-size: 0.8rem;
+
+      color: var(--text-dim);
+
+      text-decoration: none;
+
+      letter-spacing: 0.1em;
+
+      text-transform: uppercase;
+
+      transition: color 0.2s;
+
+      position: relative;
+
+    }
+
+    .nav-links a::after {
+
+      content: '';
+
+      position: absolute;
+
+      bottom: -4px; left: 0;
+
+      width: 0; height: 1px;
+
+      background: var(--accent);
+
+      transition: width 0.25s;
+
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-links a:hover::after { width: 100%; }
+
+    main { position: relative; z-index: 1; }
+
+    #hero {
+
+      min-height: 100vh;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      padding: 7rem 2rem 4rem;
+
+      text-align: center;
+
+      position: relative;
+
+    }
+
+    .hero-glow {
+
+      position: absolute;
+
+      width: 600px;
+
+      height: 600px;
+
+      border-radius: 50%;
+
+      background: radial-gradient(circle, rgba(0,229,255,0.07) 0%, transparent 70%);
+
+      top: 50%; left: 50%;
+
+      transform: translate(-50%, -50%);
+
+      pointer-events: none;
+
+    }
+
+    .hero-tag {
+
+      font-family: var(--font-mono);
+
+      font-size: 0.78rem;
+
+      color: var(--accent);
+
+      letter-spacing: 0.2em;
+
+      text-transform: uppercase;
+
+      margin-bottom: 1.4rem;
+
+      opacity: 0;
+
+      animation: fadeUp 0.7s 0.2s forwards;
+
+    }
+
+    .hero-tag::before { content: '> '; color: var(--text-dim); }
+
+    h1 {
+
+      font-family: var(--font-head);
+
+      font-size: clamp(3.5rem, 10vw, 7.5rem);
+
+      font-weight: 700;
+
+      line-height: 1.0;
+
+      letter-spacing: 0.04em;
+
+      color: #fff;
+
+      opacity: 0;
+
+      animation: fadeUp 0.8s 0.4s forwards;
+
+    }
+
+    h1 .accent-word {
+
+      color: var(--accent);
+
+      text-shadow: 0 0 40px rgba(0,229,255,0.4);
+
+      display: block;
+
+    }
+
+    .hero-sub {
+
+      margin-top: 1.5rem;
+
+      font-size: 1rem;
+
+      color: var(--text-dim);
+
+      max-width: 480px;
+
+      margin-left: auto; margin-right: auto;
+
+      opacity: 0;
+
+      animation: fadeUp 0.8s 0.6s forwards;
+
+    }
+
+    .hero-cta {
+
+      margin-top: 2.5rem;
+
+      display: flex;
+
+      gap: 1rem;
+
+      justify-content: center;
+
+      flex-wrap: wrap;
+
+      opacity: 0;
+
+      animation: fadeUp 0.8s 0.8s forwards;
+
+    }
+
+    .btn {
+
+      font-family: var(--font-mono);
+
+      font-size: 0.82rem;
+
+      letter-spacing: 0.12em;
+
+      text-transform: uppercase;
+
+      padding: 0.75rem 2rem;
+
+      border-radius: 2px;
+
+      text-decoration: none;
+
+      transition: all 0.22s;
+
+      cursor: pointer;
+
+      display: inline-block;
+
+    }
+
+    .btn-primary {
+
+      background: var(--accent);
+
+      color: #050a0f;
+
+      border: 1px solid var(--accent);
+
+    }
+
+    .btn-primary:hover {
+
+      background: transparent;
+
+      color: var(--accent);
+
+      box-shadow: var(--glow);
+
+    }
+
+    .btn-ghost {
+
+      background: transparent;
+
+      color: var(--text);
+
+      border: 1px solid var(--border);
+
+    }
+
+    .btn-ghost:hover {
+
+      border-color: var(--accent);
+
+      color: var(--accent);
+
+    }
+
+    section {
+
+      padding: 6rem 2rem;
+
+      max-width: 1100px;
+
+      margin: 0 auto;
+
+    }
+
+    .section-label {
+
+      font-family: var(--font-mono);
+
+      font-size: 0.75rem;
+
+      color: var(--accent);
+
+      letter-spacing: 0.2em;
+
+      text-transform: uppercase;
+
+      margin-bottom: 0.6rem;
+
+    }
+
+    .section-label::before { content: '// '; color: var(--text-dim); }
+
+    h2 {
+
+      font-family: var(--font-head);
+
+      font-size: clamp(2rem, 5vw, 3rem);
+
+      font-weight: 700;
+
+      color: #fff;
+
+      letter-spacing: 0.03em;
+
+      margin-bottom: 3rem;
+
+    }
+
+    .about-grid {
+
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 3rem;
+
+      align-items: center;
+
+    }
+
+    .about-text p {
+
+      color: var(--text);
+
+      font-size: 1rem;
+
+      line-height: 1.85;
+
+      margin-bottom: 1.2rem;
+
+    }
+
+    .about-text p:last-child { margin-bottom: 0; }
+
+    .about-stats {
+
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 1px;
+
+      background: var(--border);
+
+      border: 1px solid var(--border);
+
+    }
+
+    .stat-box {
+
+      background: var(--bg2);
+
+      padding: 1.8rem 1.5rem;
+
+      text-align: center;
+
+      transition: background 0.2s;
+
+    }
+
+    .stat-box:hover { background: var(--bg3); }
+
+    .stat-num {
+
+      font-family: var(--font-head);
+
+      font-size: 2.8rem;
+
+      font-weight: 700;
+
+      color: var(--accent);
+
+      line-height: 1;
+
+      display: block;
+
+    }
+
+    .stat-label {
+
+      font-family: var(--font-mono);
+
+      font-size: 0.72rem;
+
+      color: var(--text-dim);
+
+      letter-spacing: 0.12em;
+
+      text-transform: uppercase;
+
+      margin-top: 0.4rem;
+
+      display: block;
+
+    }
+
+    .skills-row {
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 0.6rem;
+
+      margin-top: 1.8rem;
+
+    }
+
+    .skill-tag {
+
+      font-family: var(--font-mono);
+
+      font-size: 0.78rem;
+
+      color: var(--accent);
+
+      border: 1px solid rgba(0,229,255,0.3);
+
+      padding: 0.3rem 0.85rem;
+
+      border-radius: 2px;
+
+      background: rgba(0,229,255,0.05);
+
+      letter-spacing: 0.06em;
+
+      transition: all 0.2s;
+
+    }
+
+    .skill-tag:hover {
+
+      background: rgba(0,229,255,0.12);
+
+      border-color: var(--accent);
+
+    }
+
+    .skill-tag.purple {
+
+      color: #a78bfa;
+
+      border-color: rgba(167,139,250,0.3);
+
+      background: rgba(123,47,255,0.07);
+
+    }
+
+    .skill-tag.purple:hover {
+
+      background: rgba(123,47,255,0.15);
+
+      border-color: #a78bfa;
+
+    }
+
+    .skill-tag.green {
+
+      color: var(--accent3);
+
+      border-color: rgba(0,255,157,0.3);
+
+      background: rgba(0,255,157,0.05);
+
+    }
+
+    .skill-tag.green:hover {
+
+      background: rgba(0,255,157,0.12);
+
+      border-color: var(--accent3);
+
+    }
+
+    .divider {
+
+      border: none;
+
+      border-top: 1px solid var(--border);
+
+      margin: 0 2rem;
+
+      opacity: 0.6;
+
+    }
+
+    .projects-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+      gap: 1.5px;
+
+      background: var(--border);
+
+    }
+
+    .project-card {
+
+      background: var(--bg2);
+
+      padding: 2rem;
+
+      position: relative;
+
+      overflow: hidden;
+
+      transition: background 0.25s;
+
+      cursor: default;
+
+    }
+
+    .project-card::before {
+
+      content: '';
+
+      position: absolute;
+
+      top: 0; left: 0;
+
+      width: 100%; height: 2px;
+
+      background: var(--accent);
+
+      transform: scaleX(0);
+
+      transform-origin: left;
+
+      transition: transform 0.3s;
+
+    }
+
+    .project-card:hover::before { transform: scaleX(1); }
+
+    .project-card:hover { background: var(--bg3); }
+
+    .project-index {
+
+      font-family: var(--font-mono);
+
+      font-size: 0.7rem;
+
+      color: var(--text-dim);
+
+      margin-bottom: 1rem;
+
+      letter-spacing: 0.1em;
+
+    }
+
+    .project-title {
+
+      font-family: var(--font-head);
+
+      font-size: 1.4rem;
+
+      font-weight: 600;
+
+      color: #fff;
+
+      margin-bottom: 0.8rem;
+
+      letter-spacing: 0.02em;
+
+    }
+
+    .project-desc {
+
+      font-size: 0.9rem;
+
+      color: var(--text-dim);
+
+      line-height: 1.65;
+
+      margin-bottom: 1.5rem;
+
+    }
+
+    .project-tags {
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 0.5rem;
+
+    }
+
+    .project-tag {
+
+      font-family: var(--font-mono);
+
+      font-size: 0.7rem;
+
+      color: var(--text-dim);
+
+      background: rgba(255,255,255,0.04);
+
+      border: 1px solid rgba(255,255,255,0.07);
+
+      padding: 0.2rem 0.65rem;
+
+      border-radius: 2px;
+
+      letter-spacing: 0.06em;
+
+    }
+
+    .project-link {
+
+      position: absolute;
+
+      bottom: 1.5rem; right: 1.5rem;
+
+      font-family: var(--font-mono);
+
+      font-size: 0.78rem;
+
+      color: var(--accent);
+
+      text-decoration: none;
+
+      letter-spacing: 0.08em;
+
+      opacity: 0;
+
+      transition: opacity 0.2s;
+
+    }
+
+    .project-card:hover .project-link { opacity: 1; }
+
+    #contact {
+
+      text-align: center;
+
+      padding-bottom: 8rem;
+
+    }
+
+    .contact-box {
+
+      border: 1px solid var(--border);
+
+      padding: 3.5rem 2rem;
+
+      max-width: 600px;
+
+      margin: 0 auto;
+
+      position: relative;
+
+      background: var(--bg2);
+
+    }
+
+    .contact-box::before,
+
+    .contact-box::after {
+
+      content: '';
+
+      position: absolute;
+
+      width: 16px; height: 16px;
+
+      border-color: var(--accent);
+
+      border-style: solid;
+
+    }
+
+    .contact-box::before {
+
+      top: -1px; left: -1px;
+
+      border-width: 2px 0 0 2px;
+
+    }
+
+    .contact-box::after {
+
+      bottom: -1px; right: -1px;
+
+      border-width: 0 2px 2px 0;
+
+    }
+
+    .contact-intro {
+
+      font-size: 1rem;
+
+      color: var(--text-dim);
+
+      margin-bottom: 2rem;
+
+      line-height: 1.7;
+
+    }
+
+    .contact-links {
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 1rem;
+
+      align-items: center;
+
+    }
+
+    .contact-item {
+
+      font-family: var(--font-mono);
+
+      font-size: 0.88rem;
+
+      color: var(--text);
+
+      text-decoration: none;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 0.75rem;
+
+      padding: 0.7rem 1.5rem;
+
+      border: 1px solid var(--border);
+
+      min-width: 260px;
+
+      transition: all 0.2s;
+
+      background: rgba(0,229,255,0.02);
+
+    }
+
+    .contact-item:hover {
+
+      border-color: var(--accent);
+
+      color: var(--accent);
+
+      background: rgba(0,229,255,0.06);
+
+    }
+
+    .contact-icon {
+
+      font-size: 1rem;
+
+      opacity: 0.7;
+
+    }
+
+    footer {
+
+      border-top: 1px solid var(--border);
+
+      padding: 1.8rem 2.5rem;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      position: relative;
+
+      z-index: 1;
+
+    }
+
+    .footer-copy {
+
+      font-family: var(--font-mono);
+
+      font-size: 0.72rem;
+
+      color: var(--text-dim);
+
+      letter-spacing: 0.08em;
+
+    }
+
+    .footer-status {
+
+      font-family: var(--font-mono);
+
+      font-size: 0.72rem;
+
+      color: var(--accent3);
+
+      letter-spacing: 0.08em;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 0.5rem;
+
+    }
+
+    .status-dot {
+
+      width: 6px; height: 6px;
+
+      border-radius: 50%;
+
+      background: var(--accent3);
+
+      animation: pulse 2s infinite;
+
+    }
+
+    @keyframes pulse {
+
+      0%, 100% { opacity: 1; }
+
+      50% { opacity: 0.3; }
+
+    }
+
+    @keyframes fadeUp {
+
+      from { opacity: 0; transform: translateY(24px); }
+
+      to   { opacity: 1; transform: translateY(0); }
+
+    }
+
+    .reveal {
+
+      opacity: 0;
+
+      transform: translateY(20px);
+
+      transition: opacity 0.65s, transform 0.65s;
+
+    }
+
+    .reveal.visible {
+
+      opacity: 1;
+
+      transform: none;
+
+    }
+
+    @media (max-width: 700px) {
+
+      nav { padding: 1rem 1.2rem; }
+
+      .nav-links { gap: 1.2rem; }
+
+      section { padding: 4rem 1.2rem; }
+
+      .about-grid { grid-template-columns: 1fr; }
+
+      .about-stats { grid-template-columns: 1fr 1fr; }
+
+      h1 { font-size: 3.2rem; }
+
+      footer { flex-direction: column; gap: 0.6rem; text-align: center; }
+
+    }
+
+    @media (max-width: 420px) {
+
+      .nav-links { display: none; }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<nav>
+
+  <a href="#hero" class="nav-logo">jis<span>warrior</span></a>
+
+  <ul class="nav-links">
+
+    <li><a href="#about">关于</a></li>
+
+    <li><a href="#portfolio">作品集</a></li>
+
+    <li><a href="#contact">联系</a></li>
+
+  </ul>
+
+</nav>
+
+<main>
+
+  <section id="hero">
+
+    <div class="hero-glow" aria-hidden="true"></div>
+
+    <div>
+
+      <p class="hero-tag">freelancer · digital builder</p>
+
+      <h1>
+
+        JIS
+
+        <span class="accent-word">WARRIOR</span>
+
+      </h1>
+
+      <p class="hero-sub">自由职业者，专注于数字产品构建与创意技术探索。在代码与设计之间，寻找真正有价值的解决方案。</p>
+
+      <div class="hero-cta">
+
+        <a href="#portfolio" class="btn btn-primary">查看作品</a>
+
+        <a href="#contact" class="btn btn-ghost">取得联系</a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <hr class="divider" />
+
+  <section id="about">
+
+    <p class="section-label reveal">about_me</p>
+
+    <h2 class="reveal">关于我</h2>
+
+    <div class="about-grid">
+
+      <div class="about-text reveal">
+
+        <p>我是 jiswarrior，一名独立数字工作者。我相信技术是解决问题最优雅的工具，而创意是让工具变得有灵魂的关键。</p>
+
+        <p>作为自由职业者，我游走于产品、开发与设计的交汇地带——从概念到上线，独立完成完整的数字产品链路。</p>
+
+        <p>我享受不被定义的自由，也接受不确定性带来的挑战。每一个项目都是新的战场。</p>
+
+        <div class="skills-row">
+
+          <span class="skill-tag">Web 开发</span>
+
+          <span class="skill-tag">UI/UX 设计</span>
+
+          <span class="skill-tag purple">产品规划</span>
+
+          <span class="skill-tag purple">自动化工具</span>
+
+          <span class="skill-tag green">独立交付</span>
+
+          <span class="skill-tag green">开源探索</span>
+
+        </div>
+
+      </div>
+
+      <div class="about-stats reveal">
+
+        <div class="stat-box">
+
+          <span class="stat-num">∞</span>
+
+          <span class="stat-label">可能性</span>
+
+        </div>
+
+        <div class="stat-box">
+
+          <span class="stat-num">01</span>
+
+          <span class="stat-label">人独立运营</span>
+
+        </div>
+
+        <div class="stat-box">
+
+          <span class="stat-num">100%</span>
+
+          <span class="stat-label">自驱交付</span>
+
+        </div>
+
+        <div class="stat-box">
+
+          <span class="stat-num">24h</span>
+
+          <span class="stat-label">随时响应</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <hr class="divider" />
+
+  <section id="portfolio">
+
+    <p class="section-label reveal">portfolio</p>
+
+    <h2 class="reveal">作品集</h2>
+
+    <div class="projects-grid reveal">
+
+      <div class="project-card">
+
+        <p class="project-index">PROJECT_001</p>
+
+        <p class="project-title">Personal Profile</p>
+
+        <p class="project-desc">你正在浏览的这个网站。从零构建的个人品牌站点，静态部署，极致轻量，科技感视觉语言。</p>
+
+        <div class="project-tags">
+
+          <span class="project-tag">HTML</span>
+
+          <span class="project-tag">CSS</span>
+
+          <span class="project-tag">GitHub Pages</span>
+
+          <span class="project-tag">Vercel</span>
+
+        </div>
+
+        <a href="https://github.com/jiswarrior/Personal-Profile" class="project-link" target="_blank" rel="noopener">→ 查看源码</a>
+
+      </div>
+
+      <div class="project-card">
+
+        <p class="project-index">PROJECT_002</p>
+
+        <p class="project-title">即将揭晓</p>
+
+        <p class="project-desc">正在进行中的新项目。构建中——一个探索效率与自动化的工具类产品，敬请期待。</p>
+
+        <div class="project-tags">
+
+          <span class="project-tag">WIP</span>
+
+          <span class="project-tag">Coming Soon</span>
+
+        </div>
+
+      </div>
+
+      <div class="project-card">
+
+        <p class="project-index">PROJECT_003</p>
+
+        <p class="project-title">开放合作</p>
+
+        <p class="project-desc">有好的想法？我乐于探讨各种有意思的项目合作机会，无论规模大小。</p>
+
+        <div class="project-tags">
+
+          <span class="project-tag">合作咨询</span>
+
+          <span class="project-tag">自由接单</span>
+
+          <span class="project-tag">联合创造</span>
+
+        </div>
+
+        <a href="#contact" class="project-link">→ 聊聊看</a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <hr class="divider" />
+
+  <section id="contact">
+
+    <p class="section-label reveal">contact</p>
+
+    <h2 class="reveal">联系我</h2>
+
+    <div class="contact-box reveal">
+
+      <p class="contact-intro">有项目合作、技术交流，或者只是想聊聊？<br />随时通过以下方式找到我。</p>
+
+      <div class="contact-links">
+
+        <a href="https://github.com/jiswarrior" class="contact-item" target="_blank" rel="noopener">
+
+          <span class="contact-icon">⌥</span>
+
+          GitHub — jiswarrior
+
+        </a>
+
+        <a href="mailto:hello@jiswarrior.dev" class="contact-item">
+
+          <span class="contact-icon">@</span>
+
+          hello@jiswarrior.dev
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+
+  <p class="footer-copy">© 2025 jiswarrior — 自由职业者</p>
+
+  <div class="footer-status">
+
+    <span class="status-dot" aria-hidden="true"></span>
+
+    可接受新项目
+
+  </div>
+
+</footer>
+
+<script>
+
+  const reveals = document.querySelectorAll('.reveal');
+
+  const observer = new IntersectionObserver(entries => {
+
+    entries.forEach((e, i) => {
+
+      if (e.isIntersecting) {
+
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+
+        observer.unobserve(e.target);
+
+      }
+
+    });
+
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => observer.observe(el));
+
+</script>
+
+</body>
+
+</html>
